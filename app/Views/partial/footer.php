@@ -8,7 +8,7 @@ use Config\OSPOS;
         </div>
 
         <div id="footer">
-            <div class="jumbotron push-spaces">
+            <!-- <div class="jumbotron push-spaces">
                 <strong>
                     © 2010 - <?= date('Y') ?> ·
                     <a href="https://opensourcepos.org" target="_blank">opensourcepos.org</a> ·
@@ -17,7 +17,7 @@ use Config\OSPOS;
                         <?= esc(substr(config(OSPOS::class)->commit_sha1, 0, 6)); ?>
                     </a>
                 </strong>
-            </div>
+            </div> -->
         </div>
     </body>
 </html>

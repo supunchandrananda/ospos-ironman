@@ -36,7 +36,7 @@ $request = Services::request();
         <link rel="stylesheet" href="resources/css/bootstrap-toggle-e12db6c1f3.css">
         <link rel="stylesheet" href="resources/css/bootstrap-292fc0ad3b.autocomplete.css">
         <link rel="stylesheet" href="resources/css/invoice-1eae5e39b9.css">
-        <link rel="stylesheet" href="resources/css/ospos-e5a99a1e26.css">
+        <link rel="stylesheet" href="resources/css/ospos-1a31f419f7.css">
         <link rel="stylesheet" href="resources/css/ospos_print-2ba645b044.css">
         <link rel="stylesheet" href="resources/css/popupbox-7b616030b0.css">
         <link rel="stylesheet" href="resources/css/receipt-17fc1825ea.css">
@@ -62,8 +62,9 @@ $request = Services::request();
         <script src="resources/js/purify-671656fa8f.js"></script>
         <script src="resources/js/daterangepicker-048c56a690.js"></script>
         <script src="resources/js/imgpreview-62e42c15a0.full.jquery.js"></script>
-        <script src="resources/js/manage_tables-dce1a69d4a.js"></script>
+        <script src="resources/js/manage_tables-68ad444615.js"></script>
         <script src="resources/js/nominatim-becb3f84b2.autocomplete.js"></script>
+        <script src="resources/js/plugin_data_helper-6fc04576d9.js"></script>
         <!-- endinject -->
         <!-- inject:debug:deferred:js -->
         <script src="resources/js/bootstrap-table-export-9bab513c39.js" defer></script>
@@ -76,11 +77,11 @@ $request = Services::request();
         <!-- endinject -->
     <?php else : ?>
         <!-- inject:prod:css -->
-        <link rel="stylesheet" href="resources/opensourcepos-a298d566e7.min.css">
+        <link rel="stylesheet" href="resources/opensourcepos-c52974abc0.min.css">
         <!-- endinject -->
         <!-- inject:prod:js -->
         <script src="resources/jquery-2c872dbe60.min.js"></script>
-        <script src="resources/opensourcepos-554a349a93.min.js"></script>
+        <script src="resources/opensourcepos-cb5f8fc9f1.min.js"></script>
         <!-- endinject -->
         <!-- inject:prod:deferred:js -->
         <script src="resources/opensourcepos-deferred-6b9b286248.min.js" defer></script>
@@ -129,7 +130,7 @@ $request = Services::request();
                         <span class="icon-bar"></span>
                     </button>
 
-                    <a class="navbar-brand hidden-sm" href="<?= site_url() ?>">OSPOS</a>
+                    <a class="navbar-brand hidden-sm" href="<?= site_url() ?>">IM4X4SL</a>
                 </div>
 
                 <div class="navbar-collapse collapse">

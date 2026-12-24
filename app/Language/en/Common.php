@@ -77,7 +77,7 @@ return [
     'unknown'                        => 'Unknown',
     'view_recent_sales'              => 'View Recent Sales',
     'welcome'                        => 'Welcome',
-    'welcome_message'                => 'Welcome to OSPOS, click a module below to get started.',
+    'welcome_message'                => 'Welcome to IRONMAN 4x4 Sri Lanka',
     'yes'                            => 'Yes',
     'you_are_using_ospos'            => '',
     'zip'                            => 'Postal Code',
