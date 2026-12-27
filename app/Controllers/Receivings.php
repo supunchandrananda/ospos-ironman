@@ -47,6 +47,13 @@ class Receivings extends Secure_Controller
 
     public function getIndex(): string
     {
+        if ($this->receiving_lib->get_cart() === [] &&
+            $this->receiving_lib->get_supplier() === -1 &&
+            $this->supplier->exists(2)
+        ) {
+            $this->receiving_lib->set_supplier(2);
+        }
+
         return $this->_reload();
     }
 
@@ -364,7 +371,7 @@ class Receivings extends Secure_Controller
             triggerPluginEvent('receiving_completed', $receivingId, $data['mode'], $pluginData);
         }
 
-        $data['print_after_sale'] = $this->receiving_lib->is_print_after_sale();
+        $data['print_after_sale'] = false; //$this->receiving_lib->is_print_after_sale();
 
         $view = view('receivings/receipt', $data);
 
@@ -482,7 +489,7 @@ class Receivings extends Secure_Controller
             }
         }
 
-        $data['print_after_sale'] = $this->receiving_lib->is_print_after_sale();
+        $data['print_after_sale'] =  false;//$this->receiving_lib->is_print_after_sale();
 
         return view('receivings/receiving', $data);
     }

@@ -16,18 +16,12 @@
             jsPrintSetup.setOption('marginBottom', '<?= $config['print_bottom_margin'] ?>');
             jsPrintSetup.setOption('marginRight', '<?= $config['print_right_margin'] ?>');
 
-            <?php if (!$config['print_header']) { ?>
-                // Set page header
-                jsPrintSetup.setOption('headerStrLeft', '');
-                jsPrintSetup.setOption('headerStrCenter', '');
-                jsPrintSetup.setOption('headerStrRight', '');
-            <?php } ?>
-            <?php if (!$config['print_footer']) { ?>
-                // Set empty page footer
-                jsPrintSetup.setOption('footerStrLeft', '');
-                jsPrintSetup.setOption('footerStrCenter', '');
-                jsPrintSetup.setOption('footerStrRight', '');
-            <?php } ?>
+            jsPrintSetup.setOption('headerStrLeft', '');
+            jsPrintSetup.setOption('headerStrCenter', '');
+            jsPrintSetup.setOption('headerStrRight', '');
+            jsPrintSetup.setOption('footerStrLeft', '');
+            jsPrintSetup.setOption('footerStrCenter', '');
+            jsPrintSetup.setOption('footerStrRight', '');
 
             const printers = jsPrintSetup.getPrintersList().split(',');
             // Get right printer here..

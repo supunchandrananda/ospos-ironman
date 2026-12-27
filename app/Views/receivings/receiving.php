@@ -358,7 +358,7 @@ if (isset($success)) {
                         ]) ?>
                         <div id="payment_details">
                             <table class="sales_table_100">
-                                <tr>
+                                <!-- <tr>
                                     <td><?= lang(ucfirst($controller_name) . '.print_after_sale') ?></td>
                                     <td>
                                         <?= form_checkbox([
@@ -369,7 +369,7 @@ if (isset($success)) {
                                             'checked' => $print_after_sale == 1
                                         ]) ?>
                                     </td>
-                                </tr>
+                                </tr> -->
                                 <?php if ($mode == "receive") { ?>
                                     <tr>
                                         <td><?= lang(ucfirst($controller_name) . '.reference') ?></td>

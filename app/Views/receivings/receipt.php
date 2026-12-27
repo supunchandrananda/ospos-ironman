@@ -5,6 +5,7 @@
  * @var int $receiving_id
  * @var string $employee
  * @var array $cart
+ * @var string $comment
  * @var bool $show_stock_locations
  * @var float $total
  * @var string $mode
@@ -29,41 +30,74 @@ echo view('partial/print_receipt', ['print_after_sale', $print_after_sale, 'sele
 <div class="print_hide" id="control_buttons" style="text-align: right;">
     <a href="javascript:printdoc();">
         <div class="btn btn-info btn-sm" id="show_print_button">
-            <?= '<span class="glyphicon glyphicon-print">&nbsp;</span>' . lang('Common.print') ?></div>
+            <?= '<span class="glyphicon glyphicon-print">&nbsp;</span>' . lang('Common.print') ?>
+        </div>
     </a>
     <?= anchor("receivings", '<span class="glyphicon glyphicon-save">&nbsp;</span>' . lang('Receivings.register'), ['class' => 'btn btn-info btn-sm', 'id' => 'show_sales_button']) ?>
 </div>
 
 <div id="receipt_wrapper">
-    <div id="receipt_header">
+    <div id="receipt_header" style="font-family: Arial, sans-serif; color: #202820;">
         <!-- <?php if ($config['company_logo'] != '') { ?>
             <div id="company_name">
                 <img id="image" src="<?= base_url('uploads/' . esc($config['company_logo'], 'url')) ?>" alt="company_logo">
             </div>
         <?php } ?> -->
 
-        <img id="image" src="<?= esc(base_url('images/receipt-logo-green.png'), 'attr') ?>" alt="IRONMAN 4x4" style="width: 80mm; max-width: 100%; height: auto;">
+        <div
+            style="display: flex; align-items: center; justify-content: center; gap: 8mm; margin: 0 auto 7mm; max-width: 180mm; text-align: left;">
+            <img id="image" src="<?= esc(base_url('images/receipt-logo-black.jpg'), 'attr') ?>" alt="IRONMAN 4x4"
+                style="width: 55mm; max-width: 40%; height: auto; flex-shrink: 0;">
+            <div style="flex: 1; min-width: 0;">
+                <div id="company_name" style="font-size: 18px; font-weight: 700; margin-bottom: 2mm;">
+                    <?= esc($config['company']) ?>
+                </div>
+                <div id="company_address" style="font-size: 12px; line-height: 1.5; font-weight: 700;">
+                    <?= nl2br(esc($config['address'])) ?>
+                </div>
+                <div id="company_phone" style="font-size: 12px; margin: 1mm 0 0; font-weight: 700;">
+                    <?= esc($config['phone']) ?>
+                </div>
+            </div>
+        </div>
 
-        <?php if ($config['receipt_show_company_name']) { ?>
-            <div id="company_name"><?= esc($config['company']) ?></div>
-        <?php } ?>
-
-        <div id="company_address"><?= nl2br(esc($config['address'])) ?></div>
-        <div id="company_phone"><?= esc($config['phone']) ?></div>
-        <div id="sale_receipt"><?= lang('Receivings.receipt') ?></div>
-        <div id="sale_time"><?= esc($transaction_time) ?></div>
+        <div style="border-top: 2px solid #78be20; padding-top: 5mm;">
+            <div id="sale_receipt"
+                style="font-size: 22px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 2mm;">GOODS RECEIVED
+                NOTE</div>
+            <div id="sale_time" style="font-size: 12px; color: #4b5563; font-weight: 700;">Date:
+                <?= esc($transaction_time) ?>
+            </div>
+        </div>
     </div>
 
     <div id="receipt_general_info">
         <?php if (isset($supplier)) { ?>
-            <div id="customer"><?= lang('Suppliers.supplier') . esc(": $supplier") ?></div>
+            <div id="customer">
+                <!-- <?= lang('Suppliers.supplier') . esc(": $supplier") ?> -->
+                 <strong><?= lang('Suppliers.supplier') ?>:</strong> <?= esc($supplier) ?>
+            </div>
         <?php } ?>
-        <div id="sale_id"><?= lang('Receivings.id') . ": $receiving_id" ?></div>
+        <div id="sale_id">
+            <strong>GRN No:</strong> <?= esc($receiving_id) ?></div>
         <?php if (!empty($reference)) { ?>
-            <div id="reference"><?= lang('Receivings.reference') . esc(": $reference") ?></div>
+            <div id="reference">
+                <!-- <?= lang('Receivings.reference') . esc(": $reference") ?> -->
+                 <strong><?= lang('Receivings.reference') ?>:</strong> <?= esc($reference) ?>
+            </div>
         <?php } ?>
-        <div id="employee"><?= lang('Employees.employee') . esc(": $employee") ?></div>
+        <div id="employee">
+            <!-- <?= lang('Employees.employee') . esc(": $employee") ?> -->
+              <strong><?= lang('Employees.employee') ?>:</strong> <?= esc($employee) ?>
+        </div>
     </div>
+
+    <?php if (isset($comment) && trim($comment) !== '') { ?>
+        <div id="receiving_remarks" style="margin-top: 8mm; padding: 4mm; border: 1px solid #d1d5db;">
+            <strong>Receiving Remarks</strong>
+            <div style="margin-top: 2mm;"><?= nl2br(esc($comment)) ?></div>
+        </div>
+    <?php } ?>
 
     <table id="receipt_items">
         <tr>
@@ -80,7 +114,8 @@ echo view('partial/print_receipt', ['print_after_sale', $print_after_sale, 'sele
                 <td><?= esc($item['description']) ?></td>
                 <td><?= to_currency($item['price']) ?></td>
                 <td><?= to_quantity_decimals($item['quantity']) . ' ' . ($show_stock_locations ? ' [' . esc($item['stock_name']) . ']' : '') ?>&nbsp;&nbsp;&nbsp;x
-                    <?= $item['receiving_quantity'] != 0 ? to_quantity_decimals($item['receiving_quantity']) : 1 ?></td>
+                    <?= $item['receiving_quantity'] != 0 ? to_quantity_decimals($item['receiving_quantity']) : 1 ?>
+                </td>
                 <td>
                     <div class="total-value"><?= to_currency($item['total']) ?></div>
                 </td>
@@ -94,24 +129,27 @@ echo view('partial/print_receipt', ['print_after_sale', $print_after_sale, 'sele
                         <td colspan="4" class="discount"><?= to_currency($item['discount']) . ' ' . lang('Sales.discount') ?></td>
                     <?php } elseif ($item['discount_type'] == PERCENT) { ?>
                         <td colspan="4" class="discount">
-                            <?= to_decimals($item['discount']) . ' ' . lang('Sales.discount_included') ?></td>
+                            <?= to_decimals($item['discount']) . ' ' . lang('Sales.discount_included') ?>
+                        </td>
                     <?php } ?>
                 </tr>
             <?php } ?>
         <?php } ?>
         <tr>
-            <td colspan="4" style="text-align: right; border-top: 2px solid #000000;"><?= lang('Sales.total') ?></td>
-            <td style="border-top: 2px solid #000000;">
-                <div class="total-value"><?= to_currency($total) ?></div>
+            <td colspan="4" style="text-align: right; background: #edf7e8; border-top: 3px solid #78be20; padding: 10px 12px; font-size: 15px; font-weight: 700; letter-spacing: 0.04em;">
+                GRAND TOTAL
+            </td>
+            <td style="text-align: right; background: #edf7e8; border-top: 3px solid #78be20; padding: 10px 12px; font-size: 18px; font-weight: 700; white-space: nowrap;">
+                <?= to_currency($total) ?>
             </td>
         </tr>
         <?php if ($mode != 'requisition') { ?>
-            <tr>
+            <!-- <tr>
                 <td colspan="4" style="text-align: right;"><?= lang('Sales.payment') ?></td>
                 <td>
                     <div class="total-value"><?= esc($payment_type) ?></div>
                 </td>
-            </tr>
+            </tr> -->
 
             <?php if (isset($amount_change)) { ?>
                 <tr>
@@ -131,9 +169,9 @@ echo view('partial/print_receipt', ['print_after_sale', $print_after_sale, 'sele
         <?php } ?>
     </table>
 
-    <div id="sale_return_policy">
+    <!-- <div id="sale_return_policy">
         <?= nl2br(esc($config['return_policy'])) ?>
-    </div>
+    </div> -->
 
     <div id="barcode">
         <?= $barcode ?><br>

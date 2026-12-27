@@ -208,7 +208,7 @@
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.print_header'), 'print_header', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
+                <!-- <?= form_label(lang('Config.print_header'), 'print_header', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
                 <div class="col-xs-9">
                     <?= form_checkbox([
                         'name'    => 'print_header',
@@ -216,11 +216,11 @@
                         'value'   => 'print_header',
                         'checked' => $config['print_header'] == 1
                     ]) ?>
-                </div>
+                </div> -->
             </div>
 
             <div class="form-group form-group-sm">
-                <?= form_label(lang('Config.print_footer'), 'print_footer', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
+                <!-- <?= form_label(lang('Config.print_footer'), 'print_footer', ['class' => 'control-label col-xs-3 col-sm-2']) ?>
                 <div class="col-xs-9">
                     <?= form_checkbox([
                         'name'    => 'print_footer',
@@ -228,7 +228,7 @@
                         'value'   => 'print_footer',
                         'checked' => $config['print_footer'] == 1
                     ]) ?>
-                </div>
+                </div> -->
             </div>
 
             <div class="form-group form-group-sm">
