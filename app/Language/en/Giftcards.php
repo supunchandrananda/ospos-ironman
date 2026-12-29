@@ -18,7 +18,7 @@ return [
     'confirm_bulk_edit'                  => 'Are you sure you want to edit the selected Gift Card(s)?',
     'confirm_delete'                     => 'Are you sure you want to delete the selected Gift Card(s)?',
     'confirm_restore'                    => 'Are you sure you want to restore selected Gift Card(s)?',
-    'cost_price'                         => 'Wholesale Price',
+    'cost_price'                         => 'Cost Price',
     'count'                              => 'Update Inventory',
     'csv_import_failed'                  => 'CSV import failed.',
     'current_quantity'                   => 'Current Quantity',
