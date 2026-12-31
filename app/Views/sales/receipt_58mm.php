@@ -48,7 +48,11 @@
 		<br/>
         <table class="items_58">
             <?php foreach($cart as $item): ?>
-            
+            <?php if (!empty($item['is_kit_component'])) { ?>
+            <tr>
+                <td colspan="2"><strong><?= lang('Sales.item_number') ?>:</strong> <?= esc($item['item_number']) ?><br><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?><br><?= esc($item['description']) ?></td>
+            </tr>
+            <?php } else { ?>
             <tr>
                 <td colspan="2"><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?></td>
             </tr>
@@ -71,6 +75,7 @@
                     <?php }?>
                     <td class="total-value"><?= to_currency($item['discounted_total']) ?></td>
                 </tr>
+            <?php } ?>
             <?php } ?>
             
             <?php endforeach; ?>

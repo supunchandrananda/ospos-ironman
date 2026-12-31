@@ -141,8 +141,16 @@ if (isset($error_message)) {
                 <tr class="item-row">
                     <td><?= esc($item['item_number']) ?></td>
                     <?php if ($include_hsn): ?>
+                        <?php if (!empty($item['is_kit_component'])): ?>
+                            <td></td>
+                        <?php else: ?>
                         <td style="text-align: center;"><?= esc($item['hsn_code']) ?></td>
+                        <?php endif; ?>
                     <?php endif; ?>
+                    <?php if (!empty($item['is_kit_component'])): ?>
+                        <td class="item-name"><?= esc($item['name']) ?><div class="item-description"><?= esc($item['description']) ?></div></td>
+                        <td colspan="<?= $invoice_columns - ($include_hsn ? 3 : 2) ?>"></td>
+                    <?php else: ?>
                     <td class="item-name"><?= esc($item['name']) ?></td>
                     <td style="text-align: center;"><?= to_quantity_decimals($item['quantity']) ?></td>
                     <td><?= to_currency($item['price']) ?></td>
@@ -151,8 +159,9 @@ if (isset($error_message)) {
                         <td style="text-align: center;"><?= to_currency($item['discounted_total'] / $item['quantity']) ?></td>
                     <?php endif; ?>
                     <td style="border-right: solid 1px; text-align: right;"><?= to_currency($item['discounted_total']) ?></td>
+                    <?php endif; ?>
                 </tr>
-                <?php if ($item['is_serialized'] || $item['allow_alt_description'] && !empty($item['description'])) { ?>
+                <?php if (empty($item['is_kit_component']) && ($item['is_serialized'] || $item['allow_alt_description'] && !empty($item['description']))) { ?>
                     <tr class="item-row">
                         <td><?= esc($item['hsn_code']) ?></td>
                         <td class="item-description" colspan="<?= $invoice_columns - 2 ?>">

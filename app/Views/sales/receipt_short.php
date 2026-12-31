@@ -55,10 +55,17 @@
         </tr>
         <?php foreach ($cart as $item) { ?>
             <tr>
-                <td><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?></td>
-                <td><?= to_quantity_decimals($item['quantity']) ?></td>
-                <td class="total-value"><?= to_currency($item[($config['receipt_show_total_discount'] ? 'total' : 'discounted_total')]) ?></td>
+                <?php if (!empty($item['is_kit_component'])) { ?>
+                    <td><strong><?= lang('Sales.item_number') ?>:</strong> <?= esc($item['item_number']) ?><br><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?><br><?= esc($item['description']) ?></td>
+                    <td></td>
+                    <td></td>
+                <?php } else { ?>
+                    <td><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?></td>
+                    <td><?= to_quantity_decimals($item['quantity']) ?></td>
+                    <td class="total-value"><?= to_currency($item[($config['receipt_show_total_discount'] ? 'total' : 'discounted_total')]) ?></td>
+                <?php } ?>
             </tr>
+            <?php if (empty($item['is_kit_component'])) { ?>
             <tr>
                 <?php if ($config['receipt_show_description']) { ?>
                     <td colspan="2"><?= esc($item['description']) ?></td>
@@ -76,6 +83,7 @@
                     <?php } ?>
                     <td class="total-value"><?= to_currency($item['discounted_total']) ?></td>
                 </tr>
+            <?php } ?>
         <?php
             }
         }

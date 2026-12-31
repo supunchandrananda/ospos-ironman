@@ -470,6 +470,19 @@ if (isset($error_message)) {
                 <?php if ($item['print_option'] == PRINT_YES): ?>
                     <tr class="item-row">
                         <td><?= esc($item['item_number']) ?></td>
+                        <?php if (!empty($item['is_kit_component'])): ?>
+                            <td class="item-name">
+                                <?= esc($item['name']) ?>
+                                <?php
+                                $componentDescription = (string) $item['description'];
+                                if (preg_match('/&(?:[a-z][a-z0-9]+|#[0-9]+|#x[0-9a-f]+);/i', $componentDescription)) {
+                                    $componentDescription = html_entity_decode($componentDescription, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                                }
+                                ?>
+                                <div class="item-description"><?= esc($componentDescription) ?></div>
+                            </td>
+                            <td colspan="<?= $quoteColumnCount - 2 ?>"></td>
+                        <?php else: ?>
                         <td class="item-name">
                             <?= esc($item['name']) ?>
                             <?php if (!empty($item['description'])): ?>
@@ -510,9 +523,10 @@ if (isset($error_message)) {
                         <td class="numeric">
                             <?= to_currency($item['discounted_total']) ?>
                         </td>
+                        <?php endif; ?>
                     </tr>
 
-                    <?php if ($item['is_serialized'] && trim((string) ($item['serialnumber'] ?? '')) !== ''): ?>
+                    <?php if (empty($item['is_kit_component']) && $item['is_serialized'] && trim((string) ($item['serialnumber'] ?? '')) !== ''): ?>
                         <tr class="serial-row">
                             <td colspan="<?= $quoteColumnCount - 1 ?>"></td>
                             <td class="numeric">

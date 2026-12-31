@@ -73,22 +73,32 @@
         ?>
                 <tr style="page-break-inside: avoid;">
                     <td style="padding: 2mm; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid #e2e8df;">
-                        <strong style="font-size: 12px;"><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?></strong>
-                        <?php if ($config['receipt_show_description']) { ?>
+                        <?php if (!empty($item['is_kit_component'])) { ?>
+                            <div><strong><?= lang('Sales.item_number') ?>:</strong> <?= esc($item['item_number']) ?></div>
+                            <strong style="font-size: 12px;"><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?></strong>
                             <div style="margin-top: 1mm; font-size: 10px; font-weight: 400;"><?= esc($item['description']) ?></div>
-                        <?php } ?>
-                        <?php if ($config['receipt_show_serialnumber']) { ?>
-                            <div style="margin-top: 1mm; font-size: 9px; color: #4b5563; overflow-wrap: anywhere;"><?= esc($item['serialnumber']) ?></div>
+                        <?php } else { ?>
+                            <strong style="font-size: 12px;"><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?></strong>
+                            <?php if ($config['receipt_show_description']) { ?>
+                                <div style="margin-top: 1mm; font-size: 10px; font-weight: 400;"><?= esc($item['description']) ?></div>
+                            <?php } ?>
+                            <?php if ($config['receipt_show_serialnumber']) { ?>
+                                <div style="margin-top: 1mm; font-size: 9px; color: #4b5563; overflow-wrap: anywhere;"><?= esc($item['serialnumber']) ?></div>
+                            <?php } ?>
                         <?php } ?>
                     </td>
-                    <td style="padding: 2mm; text-align: right; vertical-align: top; white-space: nowrap; border-bottom: 1px solid #e2e8df;"><?= to_currency($item['price']) ?></td>
-                    <td style="padding: 2mm; text-align: right; vertical-align: top; white-space: nowrap; border-bottom: 1px solid #e2e8df;"><?= to_quantity_decimals($item['quantity']) ?></td>
-                    <td style="padding: 2mm; text-align: right; vertical-align: top; white-space: nowrap; border-bottom: 1px solid #e2e8df; font-weight: 600;"><?= to_currency($item[($config['receipt_show_total_discount'] ? 'total' : 'discounted_total')]) ?></td>
+                    <?php if (!empty($item['is_kit_component'])) { ?>
+                        <td colspan="3" style="border-bottom: 1px solid #e2e8df;"></td>
+                    <?php } else { ?>
+                        <td style="padding: 2mm; text-align: right; vertical-align: top; white-space: nowrap; border-bottom: 1px solid #e2e8df;"><?= to_currency($item['price']) ?></td>
+                        <td style="padding: 2mm; text-align: right; vertical-align: top; white-space: nowrap; border-bottom: 1px solid #e2e8df;"><?= to_quantity_decimals($item['quantity']) ?></td>
+                        <td style="padding: 2mm; text-align: right; vertical-align: top; white-space: nowrap; border-bottom: 1px solid #e2e8df; font-weight: 600;"><?= to_currency($item[($config['receipt_show_total_discount'] ? 'total' : 'discounted_total')]) ?></td>
+                    <?php } ?>
                     <?php if ($config['receipt_show_tax_ind']) { ?>
-                        <td style="padding: 2mm; text-align: center; vertical-align: top; border-bottom: 1px solid #e2e8df;"><?= esc($item['taxed_flag']) ?></td>
+                        <td style="padding: 2mm; text-align: center; vertical-align: top; border-bottom: 1px solid #e2e8df;"><?= empty($item['is_kit_component']) ? esc($item['taxed_flag']) : '' ?></td>
                     <?php } ?>
                 </tr>
-                <?php if ($item['discount'] > 0) { ?>
+                <?php if (empty($item['is_kit_component']) && $item['discount'] > 0) { ?>
                     <tr style="background: #fafbf9;">
                         <?php if ($item['discount_type'] == FIXED) { ?>
                             <td colspan="3" class="discount" style="padding: 1.5mm 2mm; text-align: right; font-size: 10px;"><?= to_currency($item['discount']) . " " . lang('Sales.discount') ?></td>

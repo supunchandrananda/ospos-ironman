@@ -770,7 +770,7 @@ class Sales extends Secure_Controller
         $data = [];
         $data['dinner_table'] = $this->sale_lib->get_dinner_table();
 
-        $data['cart'] = $this->sale_lib->get_cart();
+        $data['cart'] = $this->markKitComponents($this->sale_lib->get_cart());
 
         $data['include_hsn'] = (bool)$this->config['include_hsn'];
         $time = time();
@@ -1199,7 +1199,7 @@ class Sales extends Secure_Controller
         $sale_info = $this->sale->getInfo($saleId)->getRowArray();
         $this->sale_lib->copy_entire_sale($saleId);
         $data = [];
-        $data['cart'] = $this->sale_lib->get_cart();
+        $data['cart'] = $this->markKitComponents($this->sale_lib->get_cart());
         $data['payments'] = $this->sale_lib->getPayments();
         $data['selected_payment_type'] = $this->sale_lib->get_payment_type();
 
@@ -1290,6 +1290,34 @@ class Sales extends Secure_Controller
         $data['receipt_template_view'] = $receipt_template;
 
         return $data;
+    }
+
+    /**
+     * Marks every non-kit sale row whose item is a component of a linked kit parent.
+     * The marker is presentation-only; existing prices and print options are preserved.
+     *
+     * @param array<int, array<string, mixed>> $cart
+     * @return array<int, array<string, mixed>>
+     */
+    private function markKitComponents(array $cart): array
+    {
+        $parent_item_ids = [];
+        foreach ($cart as $item) {
+            if (($item['item_type'] ?? null) == ITEM_KIT) {
+                $parent_item_ids[] = (int) $item['item_id'];
+            }
+        }
+
+        $component_item_ids = $this->item_kit->get_component_item_ids_for_parent_items($parent_item_ids);
+        $component_item_id_set = array_fill_keys($component_item_ids, true);
+
+        foreach ($cart as &$item) {
+            $item['is_kit_component'] = ($item['item_type'] ?? null) != ITEM_KIT
+                && isset($component_item_id_set[(int) ($item['item_id'] ?? 0)]);
+        }
+        unset($item);
+
+        return $cart;
     }
 
     private function validateGiftcardCreditForReturn(array $payments, string $total): ?string

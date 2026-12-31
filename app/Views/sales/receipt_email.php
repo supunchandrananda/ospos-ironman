@@ -59,11 +59,17 @@
             if ($item['print_option'] == PRINT_YES) {
         ?>
                 <tr>
-                    <td><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?></td>
-                    <td><?= to_currency($item['price']) ?></td>
-                    <td><?= to_quantity_decimals($item['quantity']) ?></td>
-                    <td style="text-align: right;"><?= to_currency($item[($config['receipt_show_total_discount'] ? 'total' : 'discounted_total')]) ?></td>
+                    <?php if (!empty($item['is_kit_component'])) { ?>
+                        <td><strong><?= lang('Sales.item_number') ?>:</strong> <?= esc($item['item_number']) ?><br><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?><br><?= esc($item['description']) ?></td>
+                        <td colspan="3"></td>
+                    <?php } else { ?>
+                        <td><?= esc(ucfirst($item['name'] . ' ' . $item['attribute_values'])) ?></td>
+                        <td><?= to_currency($item['price']) ?></td>
+                        <td><?= to_quantity_decimals($item['quantity']) ?></td>
+                        <td style="text-align: right;"><?= to_currency($item[($config['receipt_show_total_discount'] ? 'total' : 'discounted_total')]) ?></td>
+                    <?php } ?>
                 </tr>
+                <?php if (empty($item['is_kit_component'])) { ?>
                 <tr>
                     <?php if ($config['receipt_show_description']) { ?>
                         <td colspan="2"><?= esc($item['description']) ?></td>
@@ -83,6 +89,7 @@
                         <td class="total-value" style="text-align: right;"><?= to_currency($item['discounted_total']) ?></td>
                     </tr>
         <?php
+                }
                 }
             }
         }

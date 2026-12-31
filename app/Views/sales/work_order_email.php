@@ -91,11 +91,16 @@
             ?>
                     <tr class="item-row">
                         <td><?= esc($item['item_number']) ?></td>
+                        <?php if (!empty($item['is_kit_component'])): ?>
+                            <td class="item-name"><?= esc($item['name']) ?><div class="item-description"><?= esc($item['description']) ?></div></td>
+                            <td colspan="4"></td>
+                        <?php else: ?>
                         <td class="item-name"><?= esc($item['name']) ?></td>
                         <td><?= to_quantity_decimals($item['quantity']) ?></td>
                         <td><?= to_currency($item['price']) ?></td>
                         <td><?= ($item['discount_type'] == FIXED) ? to_currency($item['discount']) : to_decimals($item['discount']) . '%' ?></td>
                         <td class="total-line"><?= to_currency($item['discounted_total']) ?></td>
+                        <?php endif; ?>
                     </tr>
             <?php
                 }

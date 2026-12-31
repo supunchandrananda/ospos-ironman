@@ -127,14 +127,19 @@ if (isset($error_message)) {
         ?>
                 <tr class="item-row">
                     <td><?= esc($item['item_number']) ?></td>
+                    <?php if (!empty($item['is_kit_component'])): ?>
+                        <td class="item-name"><?= esc($item['name']) ?><div class="item-description"><?= esc($item['description']) ?></div></td>
+                        <td colspan="4"></td>
+                    <?php else: ?>
                     <td class="item-name"><?= esc($item['name']) ?></td>
                     <td style="text-align: center;"><?= to_quantity_decimals($item['quantity']) ?></td>
                     <td><?php if ($print_price_info) echo to_currency($item['price']) ?></td>
                     <td style="text-align: center;"><?= ($item['discount_type'] == FIXED) ? to_currency($item['discount']) : to_decimals($item['discount']) . '%' ?></td>
                     <td style="border-right: solid 1px; text-align: right;"><?php if ($print_price_info) echo to_currency($item['discounted_total']) ?></td>
+                    <?php endif; ?>
                 </tr>
 
-                <?php if ($item['is_serialized'] || $item['allow_alt_description'] && !empty($item['description'])) { ?>
+                <?php if (empty($item['is_kit_component']) && ($item['is_serialized'] || $item['allow_alt_description'] && !empty($item['description']))) { ?>
                     <tr class="item-row">
                         <td></td>
                         <td class="item-name" colspan="4"><?= esc($item['description']) ?></td>

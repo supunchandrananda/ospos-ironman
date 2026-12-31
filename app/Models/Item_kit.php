@@ -142,6 +142,29 @@ class Item_kit extends Model
     }
 
     /**
+     * Returns unique component item IDs for kits linked to the given parent items.
+     *
+     * @param array<int, int> $parent_item_ids
+     * @return array<int, int>
+     */
+    public function get_component_item_ids_for_parent_items(array $parent_item_ids): array
+    {
+        $parent_item_ids = array_values(array_unique(array_filter(array_map('intval', $parent_item_ids))));
+        if ($parent_item_ids === []) {
+            return [];
+        }
+
+        $builder = $this->db->table('item_kit_items');
+        $builder->select('item_kit_items.item_id');
+        $builder->join('item_kits', 'item_kit_items.item_kit_id = item_kits.item_kit_id');
+        $builder->whereIn('item_kits.item_id', $parent_item_ids);
+
+        $component_item_ids = array_column($builder->get()->getResultArray(), 'item_id');
+
+        return array_values(array_unique(array_map('intval', $component_item_ids)));
+    }
+
+    /**
      * Gets information about multiple item kits
      */
     public function get_multiple_info(array $item_kit_ids): ResultInterface

@@ -146,6 +146,16 @@
             ?>
                     <tr class="item-row">
                         <td><?= esc($item['item_number']) ?></td>
+                        <?php if (!empty($item['is_kit_component'])): ?>
+                            <?php
+                            $componentDescription = (string) $item['description'];
+                            if (preg_match('/&(?:[a-z][a-z0-9]+|#[0-9]+|#x[0-9a-f]+);/i', $componentDescription)) {
+                                $componentDescription = html_entity_decode($componentDescription, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                            }
+                            ?>
+                            <td class="item-name"><?= esc($item['name']) ?><div style="margin-top: 3px; color: #59615b; font-size: 8pt; font-weight: normal;"><?= esc($componentDescription) ?></div></td>
+                            <td colspan="<?= $quote_columns - 2 ?>"></td>
+                        <?php else: ?>
                         <td class="item-name">
                             <?= esc($item['name']) ?>
                             <?php if (!empty($item['description'])) { ?>
@@ -165,6 +175,7 @@
                             <td><?= to_currency($item['discounted_total'] / $item['quantity']) ?></td>
                         <?php endif; ?>
                         <td class="total-line"><?= to_currency($item['discounted_total']) ?></td>
+                        <?php endif; ?>
                     </tr>
             <?php
                 }
